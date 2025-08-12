@@ -1,0 +1,64 @@
+[
+    {
+        "iteration": 1,
+        "numberlimit": 50000,
+        "data": [
+            {
+                "language": "python",
+                "computePrime1_ms": 5252.66,
+                "computePrime2_ms": 2069.52
+            },
+            {
+                "language": "go",
+                "computePrime1_ms": 139.0,
+                "computePrime2_ms": 43.0
+            },
+            {
+                "language": "php",
+                "computePrime1_ms": 1872.48,
+                "computePrime2_ms": 761.31
+            },
+            {
+                "language": "dart",
+                "computePrime1_ms": 109.0,
+                "computePrime2_ms": 47.0
+            },
+            {
+                "language": "node",
+                "computePrime1_ms": 204.0,
+                "computePrime2_ms": 77.0
+            }
+        ]
+    },
+    {
+        "iteration": 2,
+        "numberlimit": 50000,
+        "data": [
+            {
+                "language": "python",
+                "computePrime1_ms": 5370.93,
+                "computePrime2_ms": 2090.27
+            },
+            {
+                "language": "go",
+                "computePrime1_ms": 117.0,
+                "computePrime2_ms": 43.0
+            },
+            {
+                "language": "php",
+                "computePrime1_ms": 1894.67,
+                "computePrime2_ms": 764.46
+            },
+            {
+                "language": "dart",
+                "computePrime1_ms": 109.0,
+                "computePrime2_ms": 47.0
+            },
+            {
+                "language": "node",
+                "computePrime1_ms": 204.0,
+                "computePrime2_ms": 76.0
+            }
+        ]
+    }
+]

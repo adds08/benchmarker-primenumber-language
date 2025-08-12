@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <title>Benchmark Dashboard</title>
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 20px;
+      background: #f8f9fa;
+    }
+    h1 {
+      margin-bottom: 1rem;
+      font-weight: 700;
+      color: #343a40;
+    }
+    label {
+      font-weight: 600;
+    }
+    select {
+      max-width: 300px;
+    }
+    .chart-container {
+      padding: 15px;
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-top: 20px;
+      height: 400px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="text-center">Benchmark Dashboard</h1>
+
+    <form method="get" action="/" class="mb-4 d-flex justify-content-center align-items-center gap-3 flex-wrap">
+      <label for="fileSelect" class="mb-0">Select Benchmark File:</label>
+      <select id="fileSelect" name="file" onchange="this.form.submit()" class="form-select">
+        <option value="">-- Select file --</option>
+        <% files.forEach(f => { %>
+          <option value="<%= f %>" <%= f === selectedFile ? "selected" : "" %>><%= f %></option>
+        <% }) %>
+      </select>
+    </form>
+
+    <% if (benchmarkData) { %>
+      <h2 class="text-center mb-4">File: <%= selectedFile %></h2>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="chart-container">
+            <canvas id="prime1Chart"></canvas>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="chart-container">
+            <canvas id="prime2Chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        const benchmarkData = <%- JSON.stringify(benchmarkData) %>;
+
+        // Prepare data: flatten for charts
+        const prime1DataSets = {};
+        const prime2DataSets = {};
+        const labels = [];  // iteration labels like "Iter 1 (limit 5000)"
+
+        benchmarkData.forEach(entry => {
+          const iteration = entry.iteration;
+          const numberlimit = entry.numberlimit;
+          labels.push(`Iter ${iteration} (limit ${numberlimit})`);
+
+          entry.data.forEach(langData => {
+            const lang = langData.language;
+
+            if (!prime1DataSets[lang]) prime1DataSets[lang] = [];
+            if (!prime2DataSets[lang]) prime2DataSets[lang] = [];
+
+            prime1DataSets[lang].push(langData.computePrime1_ms);
+            prime2DataSets[lang].push(langData.computePrime2_ms);
+          });
+        });
+
+        function getDatasets(dataSets) {
+          const colors = [
+            "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728",
+            "#9467bd", "#8c564b", "#e377c2", "#7f7f7f"
+          ];
+          return Object.keys(dataSets).map((lang, i) => ({
+            label: lang,
+            data: dataSets[lang],
+            borderColor: colors[i % colors.length],
+            backgroundColor: colors[i % colors.length],
+            fill: false,
+            tension: 0.1,
+            pointRadius: 5,
+            borderWidth: 2,
+          }));
+        }
+
+        const ctx1 = document.getElementById("prime1Chart").getContext("2d");
+        const prime1Chart = new Chart(ctx1, {
+          type: "line",
+          data: {
+            labels,
+            datasets: getDatasets(prime1DataSets),
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              title: { display: true, text: "Compute Prime 1 Timing (ms)", font: { size: 18, weight: 'bold' } },
+              tooltip: { mode: "index", intersect: false }
+            },
+            interaction: {
+              mode: "nearest",
+              axis: "x",
+              intersect: false
+            },
+            scales: {
+              y: {
+                title: { display: true, text: "Milliseconds (ms)" },
+                beginAtZero: true,
+                grid: { color: "#e9ecef" }
+              },
+              x: {
+                title: { display: true, text: "Iterations" },
+                grid: { color: "#e9ecef" }
+              }
+            }
+          }
+        });
+
+        const ctx2 = document.getElementById("prime2Chart").getContext("2d");
+        const prime2Chart = new Chart(ctx2, {
+          type: "line",
+          data: {
+            labels,
+            datasets: getDatasets(prime2DataSets),
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              title: { display: true, text: "Compute Prime 2 Timing (ms)", font: { size: 18, weight: 'bold' } },
+              tooltip: { mode: "index", intersect: false }
+            },
+            interaction: {
+              mode: "nearest",
+              axis: "x",
+              intersect: false
+            },
+            scales: {
+              y: {
+                title: { display: true, text: "Milliseconds (ms)" },
+                beginAtZero: true,
+                grid: { color: "#e9ecef" }
+              },
+              x: {
+                title: { display: true, text: "Iterations" },
+                grid: { color: "#e9ecef" }
+              }
+            }
+          }
+        });
+      </script>
+
+    <% } else if (selectedFile) { %>
+      <p class="text-center text-danger"><strong>Unable to load or parse the selected benchmark file.</strong></p>
+    <% } else { %>
+      <p class="text-center text-muted">Please select a benchmark file to visualize.</p>
+    <% } %>
+  </div>
+</body>
+</html>

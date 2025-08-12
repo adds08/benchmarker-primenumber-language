@@ -1,0 +1,157 @@
+[
+    {
+        "iteration": 1,
+        "numberlimit": 50000,
+        "data": [
+            {
+                "language": "python",
+                "computePrime1_ms": 5331.96,
+                "computePrime2_ms": 2100.15
+            },
+            {
+                "language": "go",
+                "computePrime1_ms": 126.0,
+                "computePrime2_ms": 43.0
+            },
+            {
+                "language": "php",
+                "computePrime1_ms": 1884.41,
+                "computePrime2_ms": 770.05
+            },
+            {
+                "language": "dart",
+                "computePrime1_ms": 111.0,
+                "computePrime2_ms": 48.0
+            },
+            {
+                "language": "node",
+                "computePrime1_ms": 205.0,
+                "computePrime2_ms": 76.0
+            }
+        ]
+    },
+    {
+        "iteration": 2,
+        "numberlimit": 50000,
+        "data": [
+            {
+                "language": "python",
+                "computePrime1_ms": 5362.8,
+                "computePrime2_ms": 2126.73
+            },
+            {
+                "language": "go",
+                "computePrime1_ms": 131.0,
+                "computePrime2_ms": 43.0
+            },
+            {
+                "language": "php",
+                "computePrime1_ms": 1928.55,
+                "computePrime2_ms": 780.94
+            },
+            {
+                "language": "dart",
+                "computePrime1_ms": 112.0,
+                "computePrime2_ms": 48.0
+            },
+            {
+                "language": "node",
+                "computePrime1_ms": 197.0,
+                "computePrime2_ms": 78.0
+            }
+        ]
+    },
+    {
+        "iteration": 3,
+        "numberlimit": 50000,
+        "data": [
+            {
+                "language": "python",
+                "computePrime1_ms": 5403.32,
+                "computePrime2_ms": 2110.45
+            },
+            {
+                "language": "go",
+                "computePrime1_ms": 138.0,
+                "computePrime2_ms": 43.0
+            },
+            {
+                "language": "php",
+                "computePrime1_ms": 1918.93,
+                "computePrime2_ms": 785.27
+            },
+            {
+                "language": "dart",
+                "computePrime1_ms": 112.0,
+                "computePrime2_ms": 49.0
+            },
+            {
+                "language": "node",
+                "computePrime1_ms": 205.0,
+                "computePrime2_ms": 77.0
+            }
+        ]
+    },
+    {
+        "iteration": 4,
+        "numberlimit": 50000,
+        "data": [
+            {
+                "language": "python",
+                "computePrime1_ms": 5339.56,
+                "computePrime2_ms": 2097.72
+            },
+            {
+                "language": "go",
+                "computePrime1_ms": 140.0,
+                "computePrime2_ms": 44.0
+            },
+            {
+                "language": "php",
+                "computePrime1_ms": 1899.69,
+                "computePrime2_ms": 849.66
+            },
+            {
+                "language": "dart",
+                "computePrime1_ms": 112.0,
+                "computePrime2_ms": 48.0
+            },
+            {
+                "language": "node",
+                "computePrime1_ms": 194.0,
+                "computePrime2_ms": 77.0
+            }
+        ]
+    },
+    {
+        "iteration": 5,
+        "numberlimit": 50000,
+        "data": [
+            {
+                "language": "python",
+                "computePrime1_ms": 5378.64,
+                "computePrime2_ms": 2113.57
+            },
+            {
+                "language": "go",
+                "computePrime1_ms": 138.0,
+                "computePrime2_ms": 45.0
+            },
+            {
+                "language": "php",
+                "computePrime1_ms": 1897.69,
+                "computePrime2_ms": 774.06
+            },
+            {
+                "language": "dart",
+                "computePrime1_ms": 114.0,
+                "computePrime2_ms": 49.0
+            },
+            {
+                "language": "node",
+                "computePrime1_ms": 199.0,
+                "computePrime2_ms": 78.0
+            }
+        ]
+    }
+]
